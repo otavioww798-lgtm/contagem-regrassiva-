@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show de Talentos - Contagem Regressiva</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+        }
+        
+        .header {
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .description {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #e6e6e6;
+        }
+        
+        .founder {
+            font-style: italic;
+            color: #feb47b;
+            margin-bottom: 30px;
+        }
+        
+        .events {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        
+        .event {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .event:hover {
+            transform: translateY(-5px);
+        }
+        
+        .event-header {
+            margin-bottom: 25px;
+        }
+        
+        .event-date {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #feb47b;
+        }
+        
+        .event-time {
+            font-size: 1.5rem;
+            color: #ff7e5f;
+        }
+        
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px 15px;
+            min-width: 120px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .countdown-value {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ff7e5f;
+            text-shadow: 0 0 10px rgba(255, 126, 95, 0.5);
+        }
+        
+        .countdown-label {
+            font-size: 1rem;
+            margin-top: 5px;
+            color: #e6e6e6;
+        }
+        
+        .timezone {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-top: 10px;
+        }
+        
+        .highlight {
+            color: #ff7e5f;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .countdown-box {
+                min-width: 90px;
+                padding: 15px 10px;
+            }
+            
+            .countdown-value {
+                font-size: 2.2rem;
+            }
+            
+            .event-date {
+                font-size: 1.5rem;
+            }
+            
+            .event-time {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Show de Talentos</h1>
+            <p class="description">Uma noite incrível de apresentações artísticas</p>
+            <p class="founder">Fundador: @otavioww1</p>
+        </div>
+        
+        <div class="events">
+            <div class="event" id="event1">
+                <div class="event-header">
+                    <div class="event-date">9 de Janeiro, 2026</div>
+                    <div class="event-time">19:30 Horas (Horário de Brasília)</div>
+                </div>
+                
+                <div class="countdown-container">
+                    <div class="countdown-box">
+                        <div class="countdown-value" id="days1">00</div>
+                        <div class="countdown-label">Dias</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div class="countdown-value" id="hours1">00</div>
+                        <div class="countdown-label">Horas</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div class="countdown-value" id="minutes1">00</div>
+                        <div class="countdown-label">Minutos</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div class="countdown-value" id="seconds1">00</div>
+                        <div class="countdown-label">Segundos</div>
+                    </div>
+                </div>
+                <div class="timezone">Contagem regressiva baseada no horário de Brasília</div>
+            </div>
+            
+            <div class="event" id="event2">
+                <div class="event-header">
+                    <div class="event-date">10 de Janeiro, 2026</div>
+                    <div class="event-time">19:30 Horas (Horário de Brasília)</div>
+                </div>
+                
+                <div class="countdown-container">
+                    <div class="countdown-box">
+                        <div class="countdown-value" id="days2">00</div>
+                        <div class="countdown-label">Dias</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div class="countdown-value" id="hours2">00</div>
+                        <div class="countdown-label">Horas</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div class="countdown-value" id="minutes2">00</div>
+                        <div class="countdown-label">Minutos</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div class="countdown-value" id="seconds2">00</div>
+                        <div class="countdown-label">Segundos</div>
+                    </div>
+                </div>
+                <div class="timezone">Contagem regressiva baseada no horário de Brasília</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Função para criar uma data no horário de Brasília (UTC-3)
+        function createBrasiliaDate(year, month, day, hour, minute) {
+            // Janeiro é mês 0 no JavaScript
+            const date = new Date(year, month - 1, day, hour, minute);
+            
+            // Ajustar para o fuso horário de Brasília (UTC-3)
+            // Como o JavaScript trabalha com o fuso horário local do usuário,
+            // vamos calcular a diferença para Brasília
+            const brasiliaOffset = -3 * 60; // Brasília é UTC-3 (em minutos)
+            const localOffset = date.getTimezoneOffset(); // Offset local em minutos
+            const offsetDiff = brasiliaOffset + localOffset; // Diferença em minutos
+            
+            // Ajustar a data para o horário de Brasília
+            date.setMinutes(date.getMinutes() + offsetDiff);
+            
+            return date;
+        }
+        
+        // Datas alvo para a contagem regressiva no horário de Brasília
+        const targetDate1 = createBrasiliaDate(2026, 1, 9, 19, 30).getTime();
+        const targetDate2 = createBrasiliaDate(2026, 1, 10, 19, 30).getTime();
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            
+            // Primeiro evento - 9 de janeiro
+            const timeLeft1 = targetDate1 - now;
+            
+            if (timeLeft1 > 0) {
+                const days1 = Math.floor(timeLeft1 / (1000 * 60 * 60 * 24));
+                const hours1 = Math.floor((timeLeft1 % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes1 = Math.floor((timeLeft1 % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds1 = Math.floor((timeLeft1 % (1000 * 60)) / 1000);
+                
+                document.getElementById('days1').innerHTML = days1 < 10 ? '0' + days1 : days1;
+                document.getElementById('hours1').innerHTML = hours1 < 10 ? '0' + hours1 : hours1;
+                document.getElementById('minutes1').innerHTML = minutes1 < 10 ? '0' + minutes1 : minutes1;
+                document.getElementById('seconds1').innerHTML = seconds1 < 10 ? '0' + seconds1 : seconds1;
+            } else {
+                document.getElementById('event1').innerHTML = '<div class="event-header"><div class="event-date">9 de Janeiro, 2026</div><div class="event-time">19:30 Horas (Horário de Brasília)</div></div><h2>Este show já aconteceu!</h2>';
+            }
+            
+            // Segundo evento - 10 de janeiro
+            const timeLeft2 = targetDate2 - now;
+            
+            if (timeLeft2 > 0) {
+                const days2 = Math.floor(timeLeft2 / (1000 * 60 * 60 * 24));
+                const hours2 = Math.floor((timeLeft2 % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes2 = Math.floor((timeLeft2 % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds2 = Math.floor((timeLeft2 % (1000 * 60)) / 1000);
+                
+                document.getElementById('days2').innerHTML = days2 < 10 ? '0' + days2 : days2;
+                document.getElementById('hours2').innerHTML = hours2 < 10 ? '0' + hours2 : hours2;
+                document.getElementById('minutes2').innerHTML = minutes2 < 10 ? '0' + minutes2 : minutes2;
+                document.getElementById('seconds2').innerHTML = seconds2 < 10 ? '0' + seconds2 : seconds2;
+            } else {
+                document.getElementById('event2').innerHTML = '<div class="event-header"><div class="event-date">10 de Janeiro, 2026</div><div class="event-time">19:30 Horas (Horário de Brasília)</div></div><h2>Este show já aconteceu!</h2>';
+            }
+        }
+        
+        // Atualiza a contagem regressiva a cada segundo
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        
+        // Chama a função uma vez para evitar atraso inicial
+        updateCountdown();
+    </script>
+</body>
+</html>
